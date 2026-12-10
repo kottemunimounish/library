@@ -1,0 +1,25 @@
+{% extends 'books/base.html' %}
+{% block content %}
+<div class="card">
+  <h2>All Books</h2>
+  <div style="margin:12px 0;">
+    <form method="get" action="{% url 'search_results' %}">
+      <input type="text" name="q" placeholder="Search by name/author/isbn/category..." required>
+      <button type="submit">Search</button>
+    </form>
+  </div>
+  <table>
+    <thead><tr><th>Book ID</th><th>Book Name</th><th>Author</th><th>ISBN</th><th>Category</th><th>Status</th><th>Details</th></tr></thead>
+    <tbody>
+    {% for b in books %}
+      <tr>
+        <td>{{ b.book_id }}</td><td>{{ b.book_name }}</td><td>{{ b.author_name }}</td>
+        <td>{{ b.isbn_number }}</td><td>{{ b.book_category }}</td>
+        <td>{% if b.available_status %}<span class="badge">Available</span>{% else %}<span class="badge" style="background:#ffecec;">Not Available</span>{% endif %}</td>
+        <td><a href="{% url 'book_details' b.pk %}">View</a></td>
+      </tr>
+    {% empty %}<tr><td colspan="7" class="muted">No books added yet.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

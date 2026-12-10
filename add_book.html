@@ -1,0 +1,7 @@
+{% extends 'books/base.html' %}
+{% block content %}
+<div class="card" style="max-width:780px; margin:0 auto;">
+  <h2>Add Book</h2>
+  <form method="post">{% csrf_token %}{{ form.as_p }}<button type="submit">Save</button></form>
+</div>
+{% endblock %}

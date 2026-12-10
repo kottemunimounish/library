@@ -1,0 +1,22 @@
+{% extends 'books/base.html' %}
+{% block content %}
+<div class="card">
+  <h2>{{ book.book_name }}</h2>
+  <p class="muted">Book ID: {{ book.book_id }}</p>
+  <div class="row" style="margin-top:10px;">
+    <div class="col">
+      <p><b>Author:</b> {{ book.author_name }}</p><p><b>ISBN:</b> {{ book.isbn_number }}</p>
+      <p><b>Category:</b> {{ book.book_category }}</p><p><b>Condition:</b> {{ book.book_condition }}</p>
+      <p><b>Available:</b> {% if book.available_status %}Yes{% else %}No{% endif %}</p>
+    </div>
+    <div class="col">
+      <p><b>Issue Date:</b> {{ book.issue_date }}</p><p><b>Return Date:</b> {{ book.return_date }}</p>
+      <p><b>Price:</b> {{ book.price }}</p>
+    </div>
+  </div>
+  <hr><p><b>Description:</b></p><p>{{ book.description }}</p>
+  <p><b>Websites:</b></p><p class="muted" style="white-space:pre-wrap;">{{ book.websites }}</p>
+  <p><b>Proposed By:</b> {{ book.proposed_by }}</p><p><b>Proposed Year:</b> {{ book.proposed_year }}</p>
+  {% if user.is_staff or user.is_superuser %}<div style="margin-top:12px;"><a href="{% url 'edit_book' book.pk %}">Edit Book</a></div>{% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends 'books/base.html' %}
+{% block content %}
+<div class="card">
+  <h2>Search Results</h2>
+  <form method="get" action="{% url 'search_results' %}">
+    <input type="text" name="q" value="{{ q }}" placeholder="Enter search query..." required>
+    <button type="submit">Search</button>
+  </form>
+  <hr>
+  {% if q %}
+    {% if books %}
+      <p class="muted">Found {{ books|length }} result(s) for: <b>{{ q }}</b></p>
+      <ul>{% for b in books %}<li><a href="{% url 'book_details' b.pk %}">{{ b.book_name }} — {{ b.author_name }} ({{ b.isbn_number }})</a></li>{% endfor %}</ul>
+    {% else %}<p class="muted">No results found for: <b>{{ q }}</b></p>{% endif %}
+  {% else %}<p class="muted">Enter a query to search.</p>{% endif %}
+</div>
+{% endblock %}
